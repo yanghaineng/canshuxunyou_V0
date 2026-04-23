@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "canshuxunyou"
+version = "0.1.0"
+description = "Pure Python LIBS parameter optimization desktop workflow"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "matplotlib>=3.7",
+  "scipy>=1.10",
+  "openpyxl>=3.1",
+  "Pillow>=10.0",
+  "PyQt5>=5.15",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8.0"]
+
+[project.scripts]
+canshuxunyou = "canshuxunyou.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+canshuxunyou = ["config/*.csv", "resources/reference_lines/*.csv"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-p no:cacheprovider"
+norecursedirs = ["_pytest_tmp", "_selftest_runs", "_test_work", "_tmp", "__pycache__"]
